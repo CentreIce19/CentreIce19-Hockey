@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html><head><base target="_top"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mateo Martinez #2</title>
+<style>
+:root{--navy:#041E42;--gold:#FFB81C;--bg:#f3f5f9;--ink:#1b2333;--mut:#6b7488;--line:#e3e7ef}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--navy),#0a3470);color:#fff;padding:28px 16px 0;border-bottom:4px solid var(--gold)}
+.w{max-width:1200px;margin:0 auto}
+h1{margin:0;font-size:clamp(30px,6vw,46px);font-weight:800;letter-spacing:-.5px}
+h1 span{color:var(--gold);margin-left:10px}
+.sub{margin:6px 0 18px;opacity:.9}.sub b{color:var(--gold);font-weight:600}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#cfd8ea;font:600 15px system-ui,sans-serif;padding:12px 20px;cursor:pointer;border-radius:8px 8px 0 0}
+nav button.on{background:var(--bg);color:var(--navy)}
+main{max-width:1200px;margin:18px auto;padding:0 16px 40px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.bar label{color:var(--mut);font-size:12px;font-weight:600;text-transform:uppercase}
+select{font:600 13px system-ui;padding:7px 34px 7px 12px;margin-right:8px;border:1px solid var(--line);border-radius:8px;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%231b2333' d='M2.2 4.2a.75.75 0 0 1 1.06 0L6 6.94l2.74-2.74a.75.75 0 1 1 1.06 1.06L6.53 8.53a.75.75 0 0 1-1.06 0L2.2 5.26a.75.75 0 0 1 0-1.06z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;appearance:none;-webkit-appearance:none}
+.cnum{font:600 13px system-ui;width:72px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.cclr{font:600 12px system-ui;padding:7px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--mut);cursor:pointer}
+.cclr:hover{color:var(--navy);border-color:#cbd3e3}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:7px 14px;font:600 13px system-ui;cursor:pointer;color:var(--mut)}
+.seg button.on{background:var(--navy);color:#fff}
+h2{font-size:16px;margin:22px 0 8px;color:var(--navy)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:75vh;box-shadow:0 1px 3px rgba(4,30,66,.06)}
+table{border-collapse:collapse;width:100%;white-space:nowrap}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child,.l{text-align:left}
+th{background:#f7f9fc;color:var(--mut);font-size:12px;position:sticky;top:0;z-index:3}
+th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--navy)}
+tr:hover td{background:#fafbfe}
+tfoot td{font-weight:700;background:#f7f9fc;border-top:2px solid var(--navy)}
+#st,#mg{width:100%;table-layout:fixed}
+#mg{width:100%;table-layout:fixed}
+#st{width:100%;table-layout:fixed}
+#mg th:nth-child(1),#mg td:nth-child(1){width:155px;padding-right:16px}
+#mg th:nth-child(2),#mg td:nth-child(2){width:76px;padding-right:16px}
+#mg th:nth-child(3),#mg td:nth-child(3){width:auto;padding-left:12px;white-space:normal}
+#st th:nth-child(1),#st td:nth-child(1){width:118px;padding-right:6px}
+#st th:nth-child(2),#st td:nth-child(2){width:76px;padding-right:16px}
+#st th:nth-child(3),#st td:nth-child(3){width:auto;padding-left:12px;white-space:normal}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:16px}
+#sh1,#sh2,#gh1,#gh2{table-layout:fixed;width:100%}
+#sh1 th:nth-child(1),#sh1 td:nth-child(1),#sh2 th:nth-child(1),#sh2 td:nth-child(1),#gh1 th:nth-child(1),#gh1 td:nth-child(1),#gh2 th:nth-child(1),#gh2 td:nth-child(1){width:168px}
+#sh1 th:nth-child(2),#sh1 td:nth-child(2),#sh2 th:nth-child(2),#sh2 td:nth-child(2),#gh1 th:nth-child(2),#gh1 td:nth-child(2),#gh2 th:nth-child(2),#gh2 td:nth-child(2){width:72px;padding-right:16px}
+#sh1 th:nth-child(3),#sh1 td:nth-child(3),#sh2 th:nth-child(3),#sh2 td:nth-child(3),#gh1 th:nth-child(3),#gh1 td:nth-child(3),#gh2 th:nth-child(3),#gh2 td:nth-child(3){width:auto;padding-left:12px}
+.note{color:var(--mut);margin:8px 2px;font-size:13px}
+#logs th:nth-child(1),#logs td:nth-child(1){position:sticky;left:0;z-index:2;min-width:118px;background:#fff}
+#logs th:nth-child(2),#logs td:nth-child(2){position:sticky;left:118px;z-index:2;min-width:185px;background:#fff;box-shadow:3px 0 6px -3px rgba(4,30,66,.16)}
+#logs thead th:nth-child(1),#logs thead th:nth-child(2){z-index:4;background:#f7f9fc}
+#logs tfoot td:nth-child(1),#logs tfoot td:nth-child(2){z-index:3;background:#f7f9fc}
+#logs tbody tr:hover td:nth-child(1),#logs tbody tr:hover td:nth-child(2){background:#fafbfe}
+.err{background:#fff3f3;border:1px solid #f0b4b4;padding:14px;border-radius:10px;color:#8a1f1f}
+.ld{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;font-size:12px;color:#cfd8ea}.ld .b{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:600}.ld .b:hover{background:rgba(255,255,255,.22)}
+.ld button.b{font:inherit;font-size:12px;font-weight:600}
+</style></head><body>
+<header><div class="w">
+<div class="ld"><label class="b">Load game logs CSV<input type="file" id="f1" accept=".csv,text/csv" hidden></label><label class="b">Load notes CSV (optional)<input type="file" id="f2" accept=".csv,text/csv" hidden></label><button type="button" class="b" id="dl">Download page with my data</button><span id="lu"></span></div><h1 id="nm">Mateo Martinez</h1><div class="sub" id="sub"></div>
+<nav id="nav"><button data-v="seasons">Career Stats</button><button data-v="logs">Game Logs</button><button data-v="nhl">vs. Opponents</button><button data-v="notes">Career Highs</button></nav>
+</div></header>
+<main id="app"><div class="card" style="padding:20px"><b>Welcome.</b><p>In Google Sheets, open the <i>Game Logs</i> tab and choose File → Download → Comma Separated Values (.csv). Then click <b>Load game logs CSV</b> above and pick that file. The page remembers your last load, so you only need to reload after adding games.</p></div></main>
+<script id="seed" type="application/json"></script>
+<script>
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+// ---- EDIT ME ----
+const PROFILE={team:'Nashville Predators',pos:'Defenseman',shoots:'Right'};
+const TEAMS={ANA:'Anaheim Ducks',BOS:'Boston Bruins',BUF:'Buffalo Sabres',CGY:'Calgary Flames',CAR:'Carolina Hurricanes',CHI:'Chicago Blackhawks',COL:'Colorado Avalanche',CBJ:'Columbus Blue Jackets',DAL:'Dallas Stars',DET:'Detroit Red Wings',EDM:'Edmonton Oilers',FLA:'Florida Panthers',LAK:'Los Angeles Kings',MIN:'Minnesota Wild',MTL:'Montreal Canadiens',NSH:'Nashville Predators',NJD:'New Jersey Devils',NYI:'New York Islanders',NYR:'New York Rangers',OTT:'Ottawa Senators',PHI:'Philadelphia Flyers',PIT:'Pittsburgh Penguins',SJS:'San Jose Sharks',SEA:'Seattle Kraken',STL:'St. Louis Blues',TBL:'Tampa Bay Lightning',TOR:'Toronto Maple Leafs',UTA:'Utah Mammoth',VAN:'Vancouver Canucks',VGK:'Vegas Golden Knights',WSH:'Washington Capitals',WPG:'Winnipeg Jets'};
+const DIVISIONS={
+  Atlantic:['BOS','BUF','DET','FLA','MTL','OTT','TBL','TOR'],
+  Metropolitan:['CAR','CBJ','NJD','NYI','NYR','PHI','PIT','WSH'],
+  Central:['CHI','COL','DAL','MIN','NSH','STL','UTA','WPG'],
+  Pacific:['ANA','CGY','EDM','LAK','SJS','SEA','VAN','VGK']
+};
+const CONF_MAP={
+  Eastern:[...DIVISIONS.Atlantic,...DIVISIONS.Metropolitan],
+  Western:[...DIVISIONS.Central,...DIVISIONS.Pacific]
+};
+function byDiv(x,div){
+  if(!div||div==='all')return true;
+  if(DIVISIONS[div])return DIVISIONS[div].includes(x.code);
+  if(CONF_MAP[div])return CONF_MAP[div].includes(x.code);
+  return true;
+}
+// -----------------
+const MAP={g:'G',a:'A',pim:'PIM',sog:'SOG',gwg:'GWG',ppg:'PPG',ppa:'PPA',ppp:'PPP',shg:'SHG',sha:'SHA',shp:'SHP',hit:'HT',blk:'BLKS',gv:'GV',tk:'TK',w:'W',l:'L',ol:'OL',gf:'GF',ga:'GA'};
+const SUM=['gp','g','a','tp','pm','pim','sog','gwg','ppg','ppa','ppp','shg','sha','shp','toi','hit','blk','gv','tk','fm','w','l','ol'];
+const STATC=[['gp','GP'],['g','G'],['a','A'],['tp','P'],['pm','+/-'],['pim','PIM'],['sog','SOG'],['sh','SH%'],['gwg','GWG'],['toi','TOI/G'],['hit','HIT'],['blk','BLK'],['gv','GV'],['tk','TK'],['ppg','PPG'],['ppa','PPA'],['ppp','PPP'],['shg','SHG'],['sha','SHA'],['shp','SHP']];
+let G=[],NOTES=[],NAME='',ST={v:'seasons',split:'all',type:'RS',res:'all',div:'all',season:'',sSeason:'ALL',mo:'',nSeason:'ALL',highMode:'game',opp:'',cCat:'',cOp:'>=',cVal:'',sort:{}};
+const n=v=>{const x=parseFloat(String(v==null?'':v).replace(/,/g,''));return isNaN(x)?0:x};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const full=(d,s)=>{const y=+s.slice(0,4)+(/^(jan|feb|mar|apr|may|jun|jul)/i.test(d)?1:0);return d+', '+y};
+const tn=c=>TEAMS[c]||c;
+function parse(v){
+  const hr=v.findIndex(r=>String(r[0]).trim()==='Date'&&r.some(c=>String(c).trim()==='Season Type'));
+  if(hr<0)throw new Error('Header row not found (needs "Date" and "Season Type").');
+  const h=v[hr].map(c=>String(c).trim());
+  const f=x=>h.indexOf(x),nth=(x,k)=>{let c=0;for(let i=0;i<h.length;i++)if(h[i]===x){if(c++===k)return i}return -1};
+  const miss=['Date','OPP','Season','Season Type','HM/RD','GP','G','A'].filter(x=>f(x)<0);
+  if(miss.length)throw new Error('Missing column(s): '+miss.join(', '));
+  const ix={};for(const k in MAP)ix[k]=f(MAP[k]);
+  ix.fm=h.findIndex(x=>/^(fm|maj|majors|fighting\s*majors?)$/i.test(x));if(ix.fm<0&&h.length>31)ix.fm=31;
+  const pm=nth('+/-',0),min=nth('MIN',0),sec=f('SEC');
+  let rs=h.findIndex(x=>/^(ot\/so|result)$/i.test(x));if(rs<0&&nth('+/-',1)>=0)rs=nth('+/-',1)+1;
+  const out=[];
+  v.forEach((r,i)=>{
+    const t=String(r[f('Season Type')]).trim(),ty=/^reg/i.test(t)?'RS':/^play/i.test(t)?'PO':null;
+    const season=String(r[f('Season')]).trim();
+    if(!ty||!season||!String(r[f('Date')]).trim())return;
+    const played=n(r[f('GP')])>0,inj=!played&&r.some(c=>/^dnp\s*-\s*injured$/i.test(String(c).trim()));
+    if(!played&&!inj)return;
+    const rawDate=String(r[f('Date')]).trim();
+    const moMap={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+    const moNum=moMap[rawDate.slice(0,3).toLowerCase()]||0;
+    const o={ord:i,season,type:ty,played,inj,date:full(rawDate,season),mo:moNum,
+      code:String(r[f('OPP')]).replace('@','').trim(),hr:/^h/i.test(r[f('HM/RD')])?'Home':'Road',gp:played?1:0};
+    for(const k in ix)o[k]=ix[k]<0?0:n(r[ix[k]]);
+    o.tp=o.g+o.a;o.pm=pm<0?0:n(r[pm]);o.toi=min<0?0:n(r[min])*60+(sec<0?0:n(r[sec]));
+    const sf=rs<0?'':String(r[rs]).toUpperCase(),tag=/SO/.test(sf)?'SO':/OT/.test(sf)?'OT':'';
+    o.res=o.w?'W':(o.l||o.ol)?'L':'';if(o.res&&tag)o.res+=' ('+tag+')';
+    o.score=o.gf||o.ga?o.gf+'-'+o.ga:'';
+    out.push(o)});
+  return out}
+function agg(list){
+  const o={};SUM.forEach(k=>o[k]=0);list.forEach(x=>SUM.forEach(k=>o[k]+=x[k]));
+  o.sh=o.sog?o.g/o.sog*100:0;o.toiAvg=o.gp?o.toi/o.gp:0;return o}
+const seasons=()=>[...new Set(G.map(x=>x.season))];
+const byRes=(x,res)=>res==='all'||(res==='W'&&x.w>0)||(res==='L'&&x.l>0)||(res==='OL'&&x.ol>0)||(res==='AL'&&(x.l>0||x.ol>0));
+const CAT_FILT=[['g','Goals'],['a','Assists'],['tp','Points'],['pm','Plus/Minus'],['pim','Penalty Minutes'],['sog','Shots on Goal'],['gwg','GW Goals'],['ppg','PP Goals'],['ppa','PP Assists'],['ppp','PP Points'],['shg','SH Goals'],['sha','SH Assists'],['shp','SH Points'],['hit','Hits'],['blk','Blocks'],['gv','Giveaways'],['tk','Takeaways'],['toi','TOI (mins)']];
+function byCat(x){
+  if(!ST.cCat||ST.cVal==='')return true;
+  const tv=parseFloat(ST.cVal);
+  if(isNaN(tv))return true;
+  const v=ST.cCat==='toi'?(x.toi/60):x[ST.cCat];
+  if(ST.cOp==='=')return v===tv;
+  if(ST.cOp==='>=')return v>=tv;
+  if(ST.cOp==='<=')return v<=tv;
+  if(ST.cOp==='>')return v>tv;
+  if(ST.cOp==='<')return v<tv;
+  return true;
+}
+const MONTHS=[[10,'October'],[11,'November'],[12,'December'],[1,'January'],[2,'February'],[3,'March'],[4,'April']];
+const byMo=(x,mo)=>!mo||x.mo===+mo;
+const flt=(type,split,season,pl,res='all',mo='')=>G.filter(x=>x.type===type&&(split==='all'||x.hr===split)&&(!season||x.season===season)&&byMo(x,mo)&&(pl===undefined||x.played===pl)&&(!pl||byRes(x,res)));
+const mmss=v=>{v=Math.round(v||0);return Math.floor(v/60)+':'+String(v%60).padStart(2,'0')};
+const fmt=(k,v)=>k==='toi'||k==='toiAvg'?mmss(v):k==='sh'?v.toFixed(1):k==='pm'&&v>0?'+'+v:v;
+// ---- table helper: cols [{k,l,t?}] t=text col; rows objects; sk = sort key override ----
+function table(id,cols,rows,foot){
+  const s=ST.sort[id];
+  if(s)rows=[...rows].sort((a,b)=>{const x=a[s.k],y=b[s.k];return(typeof x==='string'?x.localeCompare(y):x-y)*s.d});
+  const arrow=k=>s&&s.k===k?(s.d>0?' ▲':' ▼'):'';
+  return `<div class="card"><table id="${esc(id)}"><thead><tr>`+cols.map(c=>`<th class="s${c.t?' l':''}" onclick="srt('${id}','${c.k}')">${c.l}${arrow(c.k)}</th>`).join('')+'</tr></thead><tbody>'+
+   rows.map(r=>'<tr>'+cols.map(c=>`<td${c.t?' class="l"':''}>${c.t?esc(r[c.k+'_t']!==undefined?r[c.k+'_t']:r[c.k]):fmt(c.k,r[c.k])}</td>`).join('')+'</tr>').join('')+'</tbody>'+
+   (foot?'<tfoot><tr>'+cols.map(c=>`<td${c.t?' class="l"':''}>${c.t?esc(foot[c.k]||''):fmt(c.k,foot[c.k]||0)}</td>`).join('')+'</tr></tfoot>':'')+'</table></div>'}
+function srt(id,k){const s=ST.sort[id];if(!s||s.k!==k)ST.sort[id]={k,d:-1};else if(s.d<0)s.d=1;else delete ST.sort[id];draw()}
+const sc=(k,l)=>({k,l});
+const statCols=()=>STATC.map(([k,l])=>({k:k==='toi'?'toiAvg':k,l}));
+// ---- controls ----
+const dd=(key,opts,cur)=>'<select onchange="set(\''+key+'\',this.value)">'+opts.map(([v,l])=>`<option value="${esc(v)}"${String(cur)===String(v)?' selected':''}>${esc(l)}</option>`).join('')+'</select>';
+const typeSeg=()=>dd('type',[['RS','Regular Season'],['PO','Playoffs']],ST.type);
+const resSeg=()=>dd('res',[['all','All Results'],['W','Wins'],['L','Losses'],['OL','OTL/SOL'],['AL','All Losses']],ST.res);
+const moDd=()=>dd('mo',[['','All Months'],...MONTHS],ST.mo);
+const divDd=()=>'<select onchange="set(\'div\',this.value)">'+
+  [['all','All Divisions'],['Atlantic','Atlantic'],['Metropolitan','Metropolitan'],['Central','Central'],['Pacific','Pacific']].map(([v,l])=>`<option value="${v}"${ST.div===v?' selected':''}>${l}</option>`).join('')+
+  '<option disabled>──────────</option>'+
+  [['Eastern','Eastern'],['Western','Western']].map(([v,l])=>`<option value="${v}"${ST.div===v?' selected':''}>${l}</option>`).join('')+
+  '</select>';
+function set(k,v){ST[k]=v;if(k==='type'){ST.season='';ST.sSeason='ALL';ST.nSeason='ALL'}draw()}
+// ---- views ----
+function seasonsView(){
+  const typeSeasons=[...new Set(G.filter(x=>x.type===ST.type).map(x=>x.season))];
+  if(!typeSeasons.includes(ST.sSeason)&&ST.sSeason!=='ALL')ST.sSeason='ALL';
+  const sDd=typeSeasons.length?`<select onchange="set('sSeason',this.value)"><option value="ALL"${ST.sSeason==='ALL'?' selected':''}>All Seasons</option>${typeSeasons.map(s=>`<option value="${esc(s)}"${s===ST.sSeason?' selected':''}>${esc(s)}</option>`).join('')}</select>`:'';
+  const sel=`<div class="bar">${dd('split',[['all','Overall'],['Home','Home'],['Road','Road']],ST.split)}${typeSeg()}${divDd()}${moDd()}${resSeg()}${sDd}</div>`;
+  const fDiv=list=>list.filter(x=>byDiv(x,ST.div));
+  const rows=[];seasons().forEach(s=>{const p=fDiv(flt(ST.type,ST.split,s,true,ST.res,ST.mo)),inj=fDiv(flt(ST.type,ST.split,s,false,'all',ST.mo)).length;
+    if(p.length||inj){const a=agg(p);a.season=s;a.inj=inj;rows.push(a)}});
+  const all=fDiv(flt(ST.type,ST.split,'',true,ST.res,ST.mo)),car=agg(all);car.season='Career';car.inj=fDiv(flt(ST.type,ST.split,'',false,'all',ST.mo)).length;
+  const cols=[{k:'season',l:'Season',t:1},...statCols(),sc('w','W'),sc('l','L'),sc('ol','OL'),sc('inj','INJ')];
+  let h=sel+'<h2>Career Stats by Season</h2>'+(rows.length?table('seasons',cols,rows,car):'<p class="note">No games yet.</p>')+
+   '<p class="note">INJ = games missed due to injury (Notes: DNP - Injured).</p>';
+
+  const isAll=ST.sSeason==='ALL';
+  const scopeLabel=isAll?'Career':ST.sSeason;
+  const sSe=isAll?'':ST.sSeason;
+  const scAll=fDiv(flt(ST.type,ST.split,sSe,true,ST.res,ST.mo));
+
+  const stRows=[['g','Goals'],['a','Assists'],['tp','Points']].map(([k,l])=>{const b=streak(ST.type,k,sSe);
+    let when='—';
+    if(b.n){
+      const span=b.from+(b.from===b.to?'':' – '+b.to)+(isAll?' ('+b.season+')':'');
+      when=(b.count>1?`(${b.count}x) MR — `:'')+span;
+    }
+    return{stat:l,val:b.n,when}});
+
+  const mgRows=[['g','Multi-Goal'],['a','Multi-Assist'],['tp','Multi-Point']].map(([k,l])=>{
+    const hit=scAll.filter(x=>x[k]>=2);
+    const last=hit[hit.length-1];
+    return{stat:l,times:hit.length,last:hit.length?last.date+' '+(last.hr==='Road'?'@':'vs')+' '+last.code:'—'}});
+
+  const simple=(id,cols,rows)=>rows.length?table(id,cols,rows):'<p class="note">No games yet.</p>';
+  h+='<div class="grid2"><div><h2>Longest Scoring Streaks ('+esc(scopeLabel)+')</h2>'+simple('st',[{k:'stat',l:'Category',t:1},{k:'val',l:'Games',c:1},{k:'when',l:'Dates',t:1}],stRows)+
+   '</div><div><h2>Multi-Point Games ('+esc(scopeLabel)+')</h2>'+simple('mg',[{k:'stat',l:'Category',t:1},{k:'times',l:'Times'},{k:'last',l:'Most Recent',t:1}],mgRows)+'</div></div>';
+  return h}
+function nhlView(){
+  const opps=[...new Set(G.filter(x=>x.type===ST.type).map(x=>x.code))].sort((a,b)=>tn(a).localeCompare(tn(b)));
+  if(ST.opp&&!opps.includes(ST.opp))ST.opp='';
+  const oppDd=`<select onchange="set('opp',this.value)"><option value=""${!ST.opp?' selected':''}>All Opponents</option>${opps.map(c=>`<option value="${esc(c)}"${ST.opp===c?' selected':''}>${esc(tn(c))}</option>`).join('')}</select>`;
+  const sel=`<div class="bar">${dd('split',[['all','Overall'],['Home','Home'],['Road','Road']],ST.split)}${typeSeg()}${oppDd}${divDd()}${moDd()}${resSeg()}</div>`;
+  const all=flt(ST.type,ST.split,'',true,ST.res,ST.mo).filter(x=>(!ST.opp||x.code===ST.opp)&&byDiv(x,ST.div));
+  const by={};all.forEach(x=>(by[x.code]=by[x.code]||[]).push(x));
+  const orows=Object.keys(by).map(c=>{const a=agg(by[c]);a.opp=tn(c);return a}).sort((a,b)=>a.opp.localeCompare(b.opp));
+  const foot={...agg(all),opp:'Totals ('+all.length+' GP)'};
+  return sel+'<h2>Career vs. Opponents</h2>'+(orows.length?table('opps',[{k:'opp',l:'Opponent',t:1},...statCols(),sc('w','W'),sc('l','L'),sc('ol','OL')],orows,foot):'<p class="note">No games yet.</p>');
+}
+function logsView(){
+  const ss=[...new Set(G.filter(x=>x.type===ST.type).map(x=>x.season))];
+  if(!ss.includes(ST.season)&&ST.season!=='ALL')ST.season=ss[ss.length-1]||'ALL';
+  const se=ST.season==='ALL'?'':ST.season;
+  const opps=[...new Set(G.filter(x=>x.type===ST.type).map(x=>x.code))].sort((a,b)=>tn(a).localeCompare(tn(b)));
+  if(ST.opp&&!opps.includes(ST.opp))ST.opp='';
+  const byOpp=x=>!ST.opp||x.code===ST.opp;
+  const catBar=`<select onchange="set('cCat',this.value)"><option value=""${!ST.cCat?' selected':''}>Any category</option>${CAT_FILT.map(([k,l])=>`<option value="${k}"${ST.cCat===k?' selected':''}>${esc(l)}</option>`).join('')}</select>`+
+   `<select onchange="set('cOp',this.value)"><option value="="${ST.cOp==='='?' selected':''}>= (exact)</option><option value=">="${ST.cOp==='>='?' selected':''}>&ge; (or more)</option><option value="<="${ST.cOp==='<='?' selected':''}>&le; (or fewer)</option><option value=">"${ST.cOp==='>'?' selected':''}>&gt; (more than)</option><option value="<"${ST.cOp==='<'?' selected':''}>&lt; (fewer than)</option></select>`+
+   `<input type="number" step="any" class="cnum" placeholder="Val" value="${esc(ST.cVal)}" oninput="ST.cVal=this.value;draw()">`+
+   ((ST.cCat||ST.cVal!=='')?`<button type="button" class="cclr" onclick="ST.cCat='';ST.cVal='';draw()">Clear</button>`:'');
+  const h=`<div class="bar"><select onchange="set('season',this.value)">${ss.map(s=>`<option${s===ST.season?' selected':''}>${s}</option>`).join('')}<option value="ALL"${ST.season==='ALL'?' selected':''}>All seasons</option></select>`+
+   dd('split',[['all','Overall'],['Home','Home'],['Road','Road']],ST.split)+
+   typeSeg()+
+   `<select onchange="set('opp',this.value)"><option value=""${!ST.opp?' selected':''}>All Opponents</option>${opps.map(c=>`<option value="${esc(c)}"${ST.opp===c?' selected':''}>${esc(tn(c))}</option>`).join('')}</select>`+
+   divDd()+moDd()+resSeg()+'</div><div class="bar">'+catBar+'</div>';
+  const byF=x=>byOpp(x)&&byDiv(x,ST.div);
+  const p=flt(ST.type,ST.split,se,true,ST.res,ST.mo).filter(byF).filter(byCat).map(x=>({...x,opp:(x.hr==='Road'?'@ ':'vs ')+tn(x.code),season_t:x.season}));
+  const inj=flt(ST.type,ST.split,se,false,'all',ST.mo).filter(byF).length,t=agg(p);t.date='Totals';
+  const cols=[{k:'ord',l:'Date',t:1},{k:'opp',l:'Opponent',t:1},...(ST.season==='ALL'?[{k:'season',l:'Season',t:1}]:[]),{k:'res',l:'Result',t:1},{k:'score',l:'Score',t:1},...statCols().filter(c=>c.k!=='gp'&&c.k!=='sh').map(c=>c.k==='toiAvg'?{k:'toi',l:'TOI'}:c)];
+  p.forEach(x=>{x.ord_t=x.date});
+  const foot={...t,ord:'Totals',toi:t.toiAvg};
+  return h+(p.length?table('logs',cols,p,{...foot,ord:'Totals ('+p.length+' GP)'}):'<p class="note">No games for this selection.</p>')+
+   (inj?`<p class="note">Missed ${inj} game${inj>1?'s':''} due to injury in this selection.</p>`:'')}
+function streak(type,k,se){
+  let best={n:0,count:0,from:'',to:'',season:''},c={n:0},ps=null;
+  const list=G.filter(x=>x.type===type&&(!se||x.season===se));
+  const record=st=>{
+    if(!st.n)return;
+    if(st.n>best.n){best={n:st.n,count:1,from:st.from,to:st.to,season:st.season}}
+    else if(st.n===best.n){best.count++;best.from=st.from;best.to=st.to;best.season=st.season}
+  };
+  for(const x of list){
+    if(x.season!==ps){record(c);c={n:0};ps=x.season}
+    if(x.played&&x[k]>0){if(!c.n)c={n:0,from:x.date,season:x.season};c.n++;c.to=x.date}
+    else{record(c);c={n:0}}
+  }
+  record(c);
+  return best}
+function notesView(){
+  const ss=[...new Set(G.filter(x=>x.type===ST.type).map(x=>x.season))];
+  if(!ss.includes(ST.nSeason)&&ST.nSeason!=='ALL')ST.nSeason='ALL';
+  const se=ST.nSeason==='ALL'?'':ST.nSeason;
+  const pl=flt(ST.type,'all',se,true);
+  const seasonSel=`<select onchange="set('nSeason',this.value)"><option value="ALL"${ST.nSeason==='ALL'?' selected':''}>All Seasons</option>${ss.map(s=>`<option${s===ST.nSeason?' selected':''}>${s}</option>`).join('')}</select>`;
+  const modeSeg=dd('highMode',[['game','Single-Game'],['season','Single-Season']],ST.highMode);
+
+  const S_LEFT=[['g','Goals'],['a','Assists'],['tp','Points'],['gwg','Game-Winning Goals'],['ppg','PP Goals'],['ppa','PP Assists'],['ppp','PP Points'],['shg','SH Goals'],['sha','SH Assists'],['shp','SH Points']];
+  const S_RIGHT=[['toiAvg','TOI/Game'],['pm','Plus/Minus'],['pim','Penalty Minutes'],['sog','Shots'],['hit','Hits'],['blk','Blocks'],['gv','Giveaways'],['tk','Takeaways'],['fm','Fighting Majors']];
+  const sList=se?[se]:seasons();
+  const sAgg=sList.map(s=>{const a=agg(flt(ST.type,'all',s,true));a.s=s;return a}).filter(a=>a.gp);
+  const buildSRows=cats=>{
+    const out=[];
+    cats.forEach(([k,l])=>{if(!sAgg.length)return;const m=Math.max(...sAgg.map(a=>a[k]));
+      const isT=k==='toiAvg';
+      out.push({stat:l,val:isT?mmss(m):m,when:m>0||k==='pm'?sAgg.filter(a=>isT?Math.round(a[k])===Math.round(m):a[k]===m).map(a=>a.s).join(', '):'—'})});
+    return out;
+  };
+  const sRowsL=buildSRows(S_LEFT),sRowsR=buildSRows(S_RIGHT);
+
+  const G_LEFT=[['g','Goals'],['a','Assists'],['tp','Points'],['gwg','Game-Winning Goals'],['ppg','PP Goals'],['ppa','PP Assists'],['ppp','PP Points'],['shg','SH Goals'],['sha','SH Assists'],['shp','SH Points']];
+  const G_RIGHT=[['toi','Time on Ice'],['pm','Plus/Minus'],['pim','Penalty Minutes'],['sog','Shots'],['hit','Hits'],['blk','Blocks'],['gv','Giveaways'],['tk','Takeaways'],['fm','Fighting Majors']];
+  const buildGRows=cats=>{
+    const out=[];
+    cats.forEach(([k,l])=>{if(!pl.length)return;const m=Math.max(...pl.map(x=>x[k])),hit=pl.filter(x=>x[k]===m);
+      const last=hit[hit.length-1];
+      const whenStr=m>0||k==='pm'?(hit.length>1?`(${hit.length}x) MR — `:'')+last.date+' '+(last.hr==='Road'?'@':'vs')+' '+last.code:'—';
+      out.push({stat:l,val:k==='toi'?mmss(m):m,when:whenStr})});
+    return out;
+  };
+  const gRowsL=buildGRows(G_LEFT),gRowsR=buildGRows(G_RIGHT);
+
+  const scopeLabel=ST.nSeason==='ALL'?'Career':ST.nSeason;
+  let h=`<div class="bar">${seasonSel}${modeSeg}${typeSeg()}</div>`;
+  if(ST.highMode==='season'){
+    const sCols=[{k:'stat',l:'Category',t:1},{k:'val',l:'High'},{k:'when',l:'Season(s)',t:1}];
+    h+='<h2>Single-Season Highs ('+esc(scopeLabel)+')</h2>'+(sRowsL.length?`<div class="grid2">${table('sh1',sCols,sRowsL)}${table('sh2',sCols,sRowsR)}</div>`:'<p class="note">No games yet.</p>');
+  }else{
+    const gCols=[{k:'stat',l:'Category',t:1},{k:'val',l:'High'},{k:'when',l:'Most Recent',t:1}];
+    h+='<h2>Single-Game Highs ('+esc(scopeLabel)+')</h2>'+(gRowsL.length?`<div class="grid2">${table('gh1',gCols,gRowsL)}${table('gh2',gCols,gRowsR)}</div>`:'<p class="note">No games yet.</p>');
+  }
+
+  const N=NOTES.map(r=>({t:String(r[0]).trim().toLowerCase(),w:r[1],ti:r[2],d:r[3]})).filter(r=>r.t&&r.t!=='type');
+  const sect=(title,list,fn)=>list.length?`<h2>${title}</h2><div class="card"><table><tbody>${list.map(fn).join('')}</tbody></table></div>`:'';
+  h+=sect('Awards & milestones',N.filter(r=>/award|milestone/.test(r.t)),r=>`<tr><td class="l"><b>${esc(r.ti)}</b><br><span class="note">${esc(r.d)}</span></td><td>${esc(r.w)}</td></tr>`);
+  h+=sect('Season notes',N.filter(r=>r.t==='season note'),r=>`<tr><td class="l"><b>${esc(r.w)}</b></td><td class="l" style="white-space:normal">${esc(r.d||r.ti)}</td></tr>`);
+  h+=sect('Bio',N.filter(r=>r.t==='bio'),r=>`<tr><td class="l"><b>${esc(r.ti)}</b></td><td class="l">${esc(r.d)}</td></tr>`);
+  return h}
+function draw(){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===ST.v));
+  try{document.getElementById('app').innerHTML=ST.v==='seasons'?seasonsView():ST.v==='nhl'?nhlView():ST.v==='logs'?logsView():notesView()}
+  catch(e){fail(e)}}
+function fail(e){document.getElementById('app').innerHTML='<div class="err"><b>Something went wrong:</b> '+esc(e.message||e)+'</div>'}
+document.getElementById('nav').onclick=e=>{if(e.target.dataset.v){ST.v=e.target.dataset.v;draw()}};
+function init(d){
+  try{const m=String(d.rows[0][0]).match(/^(.*?)\s*#\s*(\d+)/);NAME=m?m[1]:String(d.rows[0][0]);
+    document.getElementById('nm').innerHTML=esc(NAME)+(m?'<span>#'+m[2]+'</span>':'');
+    document.getElementById('sub').innerHTML=`<b>Team</b> ${esc(PROFILE.team)} &nbsp;•&nbsp; <b>Position</b> ${esc(PROFILE.pos)} &nbsp;•&nbsp; <b>Shoots</b> ${esc(PROFILE.shoots)}`;
+    G=parse(d.rows);NOTES=d.notes||[];draw()}catch(e){fail(e)}}
+function csv(t){t=t.replace(/^\uFEFF/,'');const r=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===','){row.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);r.push(row);row=[];f=''}else f+=c}
+  if(f!==''||row.length){row.push(f);r.push(row)}return r}
+const RAW={rows:null,notes:[]};
+const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+function stamp(){const d=load('mm_when');document.getElementById('lu').textContent=d?'Last loaded: '+d:''}
+function pick(id,key,apply){document.getElementById(id).onchange=e=>{const fl=e.target.files[0];if(!fl)return;
+  const rd=new FileReader();rd.onload=()=>{const txt=String(rd.result);store(key,txt);store('mm_when',new Date().toLocaleString());apply(txt);stamp()};rd.readAsText(fl);e.target.value=''}}
+pick('f1','mm_games',t=>{RAW.gt=t;RAW.rows=csv(t);init(RAW)});
+pick('f2','mm_notes',t=>{RAW.nt=t;RAW.notes=csv(t);if(RAW.rows)init(RAW)});
+document.getElementById('dl').onclick=()=>{
+  const lu=document.getElementById('lu');
+  if(!RAW.gt){lu.textContent='Load your game logs CSV first.';return}
+  const seed=JSON.stringify({games:RAW.gt,notes:RAW.nt||'',when:new Date().toLocaleString()}).replace(/</g,'\\u003c');
+  const A='<scr'+'ipt id="seed" type="application/json">',i=SRC.indexOf(A),j=SRC.indexOf('</scr'+'ipt>',i);
+  const out=SRC.slice(0,i)+A+seed+SRC.slice(j);
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/html'}));a.download='index.html';
+  document.body.appendChild(a);a.click();a.remove();lu.textContent='Downloaded index.html with your data. Upload it to Netlify (Deploys tab).'};
+(function(){let seed=null;try{const t=document.getElementById('seed').textContent.trim();if(t)seed=JSON.parse(t)}catch(e){}
+  if(seed&&seed.games){RAW.gt=seed.games;RAW.rows=csv(seed.games);if(seed.notes){RAW.nt=seed.notes;RAW.notes=csv(seed.notes)}init(RAW);
+    document.getElementById('lu').textContent='Snapshot from '+seed.when;return}
+  const g=load('mm_games'),nt=load('mm_notes');if(nt){RAW.nt=nt;RAW.notes=csv(nt)}if(g){RAW.gt=g;RAW.rows=csv(g);init(RAW)}stamp()})();
+</script></body></html>
