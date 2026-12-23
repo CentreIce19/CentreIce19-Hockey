@@ -116,6 +116,8 @@ tfoot td{font-weight:700;background:#f7f9fc;border-top:2px solid var(--navy)}
 #spTot th:nth-child(29),#spHr th:nth-child(29),#spMo th:nth-child(29),#spRes th:nth-child(29),#spConf th:nth-child(29),#spDiv th:nth-child(29){width:50px}
 #spTot th:nth-child(30),#spHr th:nth-child(30),#spMo th:nth-child(30),#spRes th:nth-child(30),#spConf th:nth-child(30),#spDiv th:nth-child(30){width:50px}
 #seasons{table-layout:fixed;width:1528px}
+#logs th:nth-child(12),#logs td:nth-child(12){width:70px;min-width:70px;box-sizing:border-box}
+#opps th:nth-child(11),#opps td:nth-child(11){width:70px;min-width:70px}
 #seasons th:nth-child(1){width:118px}
 #seasons th:nth-child(2){width:45px}
 #seasons th:nth-child(3){width:45px}
@@ -205,7 +207,7 @@ const CONF_MAP={Eastern:[...DIVISIONS.Atlantic,...DIVISIONS.Metropolitan],Wester
 function byDiv(x,div){if(!div||div==="all")return true;if(DIVISIONS[div])return DIVISIONS[div].includes(x.code);if(CONF_MAP[div])return CONF_MAP[div].includes(x.code);return true}
 const MAP={g:"G",a:"A",pim:"PIM",sog:"SOG",gwg:"GWG",ppg:"PPG",ppa:"PPA",ppp:"PPP",shg:"SHG",sha:"SHA",shp:"SHP",hit:"HT",blk:"BLKS",gv:"GV",tk:"TK",mnr:"MNR",w:"W",l:"L",ol:"OL",gf:"GF",ga:"GA"};
 const SUM=["gp","g","a","tp","pm","pim","sog","gwg","ppg","ppa","ppp","shg","sha","shp","toi","hit","blk","gv","tk","mnr","fm","w","l","ol","tgf","tga"];
-const STATC=[["gp","GP"],["g","G"],["a","A"],["tp","P"],["pm","+/-"],["pim","PIM"],["sog","SOG"],["sh","SH%"],["gwg","GWG"],["toi","TOI/G"],["hit","HIT"],["blk","BLK"],["gv","GV"],["tk","TK"],["ppg","PPG"],["ppa","PPA"],["ppp","PPP"],["shg","SHG"],["sha","SHA"],["shp","SHP"],["mnr","MNR"],["fm","MJR"]];
+const STATC=[["gp","GP"],["g","G"],["a","A"],["tp","P"],["pm","+/-"],["pim","PIM"],["sog","SOG"],["sh","SH%"],["gwg","GW"],["toi","TOI/G"],["hit","HIT"],["blk","BLK"],["gv","GV"],["tk","TK"],["ppg","PPG"],["ppa","PPA"],["ppp","PPP"],["shg","SHG"],["sha","SHA"],["shp","SHP"],["mnr","MNR"],["fm","MJR"]];
 let G=[],NOTES=[],NAME="",STATUS_MSG="",ST={v:"seasons",split:"all",sSplit:"all",lSplit:"all",oSplit:"all",nSplit:"all",sType:"RS",oType:"RS",lType:"RS",nType:"RS",sRes:"all",oRes:"all",lRes:"all",sDiv:"all",oDiv:"all",lDiv:"all",season:"",oSeason:"ALL",sSeason:"ALL",sMo:"",oMo:"",lMo:"",nSeason:"ALL",xType:"RS",xSeason:"ALL",xOpp:"",xFrom:"",xTo:"",highMode:"game",oOpp:"",lOpp:"",lastN:"all",cCat:"",cOp:">=",cVal:"",sFrom:"",sTo:"",oFrom:"",oTo:"",lFrom:"",lTo:"",sort:{}},openDrId="";
 const n=v=>{const s=String(v==null?"":v).replace(/,/g,"").trim();if(!s||s==="#DIV/0!"||s==="#N/A"||s==="#VALUE!")return 0;const x=parseFloat(s);return isNaN(x)?0:x};
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -283,7 +285,7 @@ function seasonsView(){
   const fDiv=list=>list.filter(x=>byDiv(x,ST.sDiv)&&byRange(x,ST.sFrom,ST.sTo));
   const rows=[];seasons().forEach(s=>{const p=fDiv(flt(ST.sType,ST.sSplit,s,true,ST.sRes,ST.sMo)),inj=fDiv(flt(ST.sType,ST.sSplit,s,false,"all",ST.sMo)).length;if(p.length||inj){const a=agg(p);a.season=s;a.inj=inj;rows.push(a)}});
   const all=fDiv(flt(ST.sType,ST.sSplit,"",true,ST.sRes,ST.sMo)),car=agg(all);car.season="Career";car.inj=fDiv(flt(ST.sType,ST.sSplit,"",false,"all",ST.sMo)).length;
-  const cols=[{k:"season",l:"Season",t:1},...statCols().map(c=>c.l==="GWG"?{...c,l:"GW"}:c),sc("inj","INJ"),sc("w","W"),sc("l","L"),sc("ol","OL"),sc("tgf","GF"),sc("tga","GA"),sc("diff","Diff")];
+  const cols=[{k:"season",l:"Season",t:1},...statCols(),sc("inj","INJ"),sc("w","W"),sc("l","L"),sc("ol","OL"),sc("tgf","GF"),sc("tga","GA"),sc("diff","Diff")];
   let h=sel+"<h2>Career Stats by Season</h2>"+(rows.length?table("seasons",cols,rows,car):'<p class="note">No games loaded yet. Use <b>Load game logs CSV</b> below to import your CSV file.</p>')+"<p class=\"note\">INJ = games missed due to injury</p>";
   const csTables=["g","a","tp"].map((k,idx)=>{const lbl=["Goals","Assists","Points"][idx],id="cs"+(idx+1);const c=curStreak(ST.sType,k,"",ST.sSplit);let when="—";if(c.n){const span=shortDt(c.from)+(c.from===c.to?"":"-"+shortDt(c.to));when=span+` (${c.g}g, ${c.a}a)`}return `<div class="card"><table id="${id}"><tbody><tr><td class="l">${esc(lbl)}</td><td>${c.n}</td><td class="l">${esc(when)}</td></tr></tbody></table></div>`}).join("");
   h+="<h2>Current Scoring Streaks</h2><div class=\"grid3\">"+csTables+"</div>";
@@ -307,7 +309,7 @@ function splitsView(){
   const list=typed.filter(x=>(ST.xSeason==="ALL"||x.season===ST.xSeason)&&(!ST.xOpp||x.code===ST.xOpp)&&byRange(x,ST.xFrom,ST.xTo));
   if(!list.some(x=>x.played||x.inj))return sel+'<p class="note">No games for this selection.</p>';
   const row=(label,pred)=>{const m=list.filter(pred),a=agg(m.filter(x=>x.played));a.label=label;a.inj=m.filter(x=>x.inj).length;return a};
-  const section=(id,title,head,rows)=>`<h2>${title}</h2>`+table(id,[{k:"label",l:head,t:1},...statCols().map(c=>c.l==="GWG"?{...c,l:"GW"}:c),sc("inj","INJ"),sc("w","W"),sc("l","L"),sc("ol","OL"),sc("tgf","GF"),sc("tga","GA"),sc("diff","Diff")],rows);
+  const section=(id,title,head,rows)=>`<h2>${title}</h2>`+table(id,[{k:"label",l:head,t:1},...statCols(),sc("inj","INJ"),sc("w","W"),sc("l","L"),sc("ol","OL"),sc("tgf","GF"),sc("tga","GA"),sc("diff","Diff")],rows);
   const months=[[9,"September"],...MONTHS,[5,"May"],[6,"June"]].map(([m,l])=>row(l,x=>x.mo===m)).filter(r=>r.gp||r.inj);
   const results=[["Wins","W"],["Losses","L"],["OTL/SO","OL"]].filter(([l,c])=>c!=="OL"||ST.xType!=="PO").map(([l,c])=>{const r=row(l,x=>x.played&&byRes(x,c));r.inj="—";return r});
   return sel
