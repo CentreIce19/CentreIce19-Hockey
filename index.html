@@ -352,6 +352,21 @@ function draw(){
 }
 function fail(e){document.getElementById("app").innerHTML='<div class="err"><b>Something went wrong:</b> '+esc(e.message||e)+"</div>"}
 document.getElementById("nav").addEventListener("click",e=>{const btn=e.target.closest("button[data-v]");if(btn){ST.v=btn.dataset.v;draw()}});
+// Hot keys: A, L, S, O, H open the tabs, in that order
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+  if(e.target.closest&&e.target.closest("input,select,textarea,[contenteditable]"))return;
+  // R clicks the visible tab's Reset All Filters button
+  if(e.key.toLowerCase()==="r"){
+    const reset=[...document.querySelectorAll(".reset-all")].find(b=>b.getClientRects().length);
+    if(reset){e.preventDefault();reset.click()}
+    return;
+  }
+  const i=["a","l","s","o","h"].indexOf(e.key.toLowerCase());
+  if(i<0)return;
+  const btn=document.querySelectorAll("#nav button[data-v]")[i];
+  if(btn){e.preventDefault();btn.click()}
+});
 function init(d){
   try{
     const firstCell=(d.rows&&d.rows[0]&&d.rows[0][0])?String(d.rows[0][0]).trim():"Mateo Martinez #2";
