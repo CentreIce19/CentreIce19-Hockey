@@ -26,6 +26,12 @@ select{font:600 13px system-ui;width:150px;padding:7px 34px 7px 12px;margin-righ
 .dr-btn.on{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
 .dr-menu{display:none;position:absolute;top:calc(100% + 4px);left:0;min-width:220px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(4,30,66,.16);z-index:20}
 .dr-menu.open{display:block}
+.dr-tabs{display:flex;gap:4px;margin-bottom:10px}
+.dr-tabs button{flex:1;white-space:nowrap;font:700 11px system-ui;padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--mut);cursor:pointer}
+.dr-tabs button.on{background:#0b1d3f;border-color:#0b1d3f;color:#fff}
+.dr-season{display:flex;align-items:center;gap:4px;margin-bottom:10px}
+.dr-season select{flex:1;min-width:0;margin:0}
+.dr-menu[data-mode="date"] .dr-season,.dr-menu[data-mode="season"] .dr-date{display:none}
 .dr-row{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
 .dr-row label{color:var(--mut);font-size:11px;font-weight:700;text-transform:uppercase}
 .dr-act{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
@@ -269,15 +275,19 @@ const CAT_FILT=[["g","Goals"],["a","Assists"],["tp","Points"],["pm","Plus/Minus"
 function byCat(x){if(!ST.cCat||ST.cVal==="")return true;const tv=parseFloat(ST.cVal);if(isNaN(tv))return true;const v=ST.cCat==="toi"?(x.toi/60):x[ST.cCat];if(ST.cOp==="=")return v===tv;if(ST.cOp===">=")return v>=tv;if(ST.cOp==="<=")return v<=tv;if(ST.cOp===">")return v>tv;if(ST.cOp==="<")return v<tv;return true}
 const MONTHS=[[10,"October"],[11,"November"],[12,"December"],[1,"January"],[2,"February"],[3,"March"],[4,"April"]];
 const byMo=(x,mo)=>!mo||x.mo===+mo;
-const byRange=(x,f,t)=>(!f||!x.iso||x.iso>=f)&&(!t||!x.iso||x.iso<=t);
+const byRange=(x,f,t)=>f.startsWith("S:")?x.season>=f.slice(2)&&x.season<=t.slice(2):(!f||!x.iso||x.iso>=f)&&(!t||!x.iso||x.iso<=t);
 function toggleDr(id,e){e.stopPropagation();openDrId=openDrId===id?"":id;syncDr()}
 function syncDr(){document.querySelectorAll(".dr-menu").forEach(m=>m.classList.toggle("open",m.dataset.dr===openDrId))}
-function applyDr(id,fk,tk){const fEl=document.getElementById(id+"_f"),tEl=document.getElementById(id+"_t");ST[fk]=fEl&&!fEl.dataset.auto?fEl.value:"";ST[tk]=tEl&&!tEl.dataset.auto?tEl.value:"";openDrId="";draw()}
+function applyDr(id,fk,tk){if(document.querySelector(`.dr-menu[data-dr="${id}"]`).dataset.mode==="season"){const [a,b]=["_sf","_st"].map(k=>document.getElementById(id+k).value).sort();ST[fk]="S:"+a;ST[tk]="S:"+b;const dk={xFrom:"xSeason",oFrom:"oSeason",lFrom:"season"}[fk];if(dk)ST[dk]="ALL";openDrId="";draw();return}const fEl=document.getElementById(id+"_f"),tEl=document.getElementById(id+"_t");ST[fk]=fEl&&!fEl.dataset.auto?fEl.value:"";ST[tk]=tEl&&!tEl.dataset.auto?tEl.value:"";openDrId="";draw()}
 function clearDr(fk,tk){ST[fk]="";ST[tk]="";openDrId="";draw()}
 document.addEventListener("click",e=>{if(!openDrId)return;if(!e.target.closest(".dr-wrap")){openDrId="";syncDr()}});
 const lastPlayed=()=>G.reduce((m,x)=>x.played&&x.iso>m?x.iso:m,"");
-const drInput=(id,v)=>`<input type="date" id="${id}" class="cdat" value="${esc(v||lastPlayed())}"${v?"":' data-auto="1"'} oninput="delete this.dataset.auto">`;
-const dateRangeBar=(fk,tk)=>{const id="dr_"+fk+"_"+tk;const fVal=ST[fk]||"",tVal=ST[tk]||"";const has=!!(fVal||tVal);const lbl=has?`${fVal||"Start"} -> ${tVal||"End"}`:"Date Range";return `<div class="dr-wrap"><button type="button" class="dr-btn${has?" on":""}" title="${esc(lbl)}" onclick="toggleDr('${id}',event)">${esc(lbl)}</button><div class="dr-menu${openDrId===id?" open":""}" data-dr="${id}" onclick="event.stopPropagation()"><div class="dr-row"><label for="${id}_f">From</label>${drInput(id+"_f",fVal)}</div><div class="dr-row"><label for="${id}_t">To</label>${drInput(id+"_t",tVal)}</div><div class="dr-act"><button type="button" class="cclr" onclick="clearDr('${fk}','${tk}')">Clear</button><button type="button" class="dr-apply" onclick="applyDr('${id}','${fk}','${tk}')">Apply</button></div></div></div>`};
+const drInput=(id,v)=>`<input type="date" id="${id}" class="cdat" value="${esc(v)}" onpointerdown="drSeed(this)" oninput="delete this.dataset.auto" onblur="drUnseed(this)">`;
+function drSeed(el){if(!el.value){el.value=lastPlayed();el.dataset.auto="1"}}
+function drUnseed(el){if(el.dataset.auto){el.value="";delete el.dataset.auto}}
+function drMode(b,mode){const m=b.closest(".dr-menu");m.dataset.mode=mode;m.querySelectorAll(".dr-tabs button").forEach(t=>t.classList.toggle("on",t.dataset.m===mode))}
+const drSeasons=(id,v)=>{const ss=[...new Set(G.filter(x=>x.played).map(x=>x.season))].sort().reverse(),cur=v.startsWith("S:")?v.slice(2):ss[0];return `<select id="${id}" aria-label="Season">${ss.map(o=>`<option${o===cur?" selected":""}>${esc(o)}</option>`).join("")}</select>`};
+const dateRangeBar=(fk,tk)=>{const id="dr_"+fk+"_"+tk;const fVal=ST[fk]||"",tVal=ST[tk]||"";const has=!!(fVal||tVal),isS=fVal.startsWith("S:"),mode=isS?"season":"date";const lbl=has?isS?(fVal===tVal?fVal.slice(2):`${fVal.slice(2)} -> ${tVal.slice(2)}`):`${fVal||"Start"} -> ${tVal||"End"}`:"Date Range";return `<div class="dr-wrap"><button type="button" class="dr-btn${has?" on":""}" title="${esc(lbl)}" onclick="toggleDr('${id}',event)">Date Range</button><div class="dr-menu${openDrId===id?" open":""}" data-dr="${id}" data-mode="${mode}" onclick="event.stopPropagation()"><div class="dr-tabs">${[["season","Season Range"],["date","Date Range"]].map(([m,l])=>`<button type="button" data-m="${m}" class="${m===mode?"on":""}" onclick="drMode(this,'${m}')">${l}</button>`).join("")}</div><div class="dr-season">${drSeasons(id+"_sf",fVal)}<span>-</span>${drSeasons(id+"_st",tVal)}</div><div class="dr-date"><div class="dr-row"><label for="${id}_f">From</label>${drInput(id+"_f",isS?"":fVal)}</div><div class="dr-row"><label for="${id}_t">To</label>${drInput(id+"_t",isS?"":tVal)}</div></div><div class="dr-act"><button type="button" class="cclr" onclick="clearDr('${fk}','${tk}')">Clear</button><button type="button" class="dr-apply" onclick="applyDr('${id}','${fk}','${tk}')">Apply</button></div></div></div>`};
 const flt=(type,split,season,pl,res="all",mo="")=>G.filter(x=>(type==="ALL"||x.type===type)&&(split==="all"||x.hr===split)&&(!season||x.season===season)&&byMo(x,mo)&&(pl===undefined||x.played===pl)&&(!pl||byRes(x,res)));
 const mmss=v=>{v=Math.round(v||0);return Math.floor(v/60)+":"+String(v%60).padStart(2,"0")};
 const fmt=(k,v)=>k==="toi"||k==="toiAvg"?mmss(v):k==="sh"?v.toFixed(1):(k==="pm"||k==="diff")&&v>0?"+"+v:v;
