@@ -197,6 +197,10 @@ footer.ft{border-top:1px solid var(--line);background:#fff;padding:18px 16px;mar
 .cm-box .card{position:absolute;inset:0;max-height:none;overflow:auto}
 @media (max-width:900px){.firsts-ms{grid-template-columns:minmax(0,1fr)}.cm-box{flex:none;height:151px}}
 tbody tr.up td{color:#6b7689}
+th.pt,td.pt{font-weight:700;color:var(--navy)}
+#logs th:nth-child(2),#logs td:nth-child(2){width:80px;min-width:80px;max-width:80px;box-sizing:border-box}
+#logs th:nth-child(3),#logs td:nth-child(3){width:75px;min-width:75px;max-width:75px;box-sizing:border-box}
+#logs th:nth-child(4),#logs td:nth-child(4){width:65px;min-width:65px;max-width:65px;box-sizing:border-box}
 </style></head><body>
 <header><div class="w">
 <h1 id="nm">Mateo Martinez<span>#2</span></h1><div class="sub" id="sub"><b>Team</b> Nashville Predators &nbsp;•&nbsp; <b>Position</b> Defenseman &nbsp;•&nbsp; <b>Ht / Wt</b> 6'1" / 198 lbs. &nbsp;•&nbsp; <b>Shoots</b> Right</div><div class="sub2" id="sub2"></div>
@@ -291,7 +295,7 @@ const dateRangeBar=(fk,tk)=>{const id="dr_"+fk+"_"+tk;const fVal=ST[fk]||"",tVal
 const flt=(type,split,season,pl,res="all",mo="")=>G.filter(x=>(type==="ALL"||x.type===type)&&(split==="all"||x.hr===split)&&(!season||x.season===season)&&byMo(x,mo)&&(pl===undefined||x.played===pl)&&(!pl||byRes(x,res)));
 const mmss=v=>{v=Math.round(v||0);return Math.floor(v/60)+":"+String(v%60).padStart(2,"0")};
 const fmt=(k,v)=>k==="toi"||k==="toiAvg"?mmss(v):k==="sh"?v.toFixed(1):(k==="pm"||k==="diff")&&v>0?"+"+v:v;
-function table(id,cols,rows,foot,opts={}){const s=ST.sort[id];if(s)rows=[...rows].sort((a,b)=>{const x=a[s.k],y=b[s.k];return(typeof x==="string"?x.localeCompare(y):x-y)*s.d});const arrow=k=>s&&s.k===k?(s.d>0?" ▲":" ▼"):"";return `<div class="card"><table id="${esc(id)}"><thead><tr>`+cols.map(c=>{const canSort=!c.nosort&&!opts.noSort;return `<th class="${canSort?"s":""}${c.t?" l":""}"${canSort?` onclick="srt('${id}','${c.k}')"`:""}>${c.l}${canSort?arrow(c.k):""}</th>`}).join("")+"</tr></thead><tbody>"+rows.map(r=>"<tr>"+cols.map(c=>`<td${c.t?' class="l"':""}>${c.t?esc(r[c.k+"_t"]!==undefined?r[c.k+"_t"]:r[c.k]):fmt(c.k==="val"&&r.isPm?"pm":c.k,r[c.k])}</td>`).join("")+"</tr>").join("")+(opts.next||[]).map(x=>`<tr class="up">`+cols.map(c=>`<td${c.t?' class="l"':""}>${c.k==="ord"?esc(x.date):c.k==="opp"?esc((x.hr==="Road"?"@":"")+x.code):""}</td>`).join("")+"</tr>").join("")+"</tbody>"+(foot?"<tfoot><tr>"+cols.map(c=>`<td${c.t?' class="l"':""}>${c.t?esc(foot[c.k]||""):fmt(c.k,foot[c.k]||0)}</td>`).join("")+"</tr></tfoot>":"")+"</table></div>"}
+function table(id,cols,rows,foot,opts={}){const s=ST.sort[id];if(s)rows=[...rows].sort((a,b)=>{const x=a[s.k],y=b[s.k];return(typeof x==="string"?x.localeCompare(y):x-y)*s.d});const arrow=k=>s&&s.k===k?(s.d>0?" ▲":" ▼"):"";return `<div class="card"><table id="${esc(id)}"><thead><tr>`+cols.map(c=>{const canSort=!c.nosort&&!opts.noSort;return `<th class="${canSort?"s":""}${c.t?" l":""}${c.k==="tp"?" pt":""}"${canSort?` onclick="srt('${id}','${c.k}')"`:""}>${c.l}${canSort?arrow(c.k):""}</th>`}).join("")+"</tr></thead><tbody>"+rows.map(r=>"<tr>"+cols.map(c=>`<td${c.t?' class="l"':c.k==="tp"?' class="pt"':""}>${c.t?esc(r[c.k+"_t"]!==undefined?r[c.k+"_t"]:r[c.k]):fmt(c.k==="val"&&r.isPm?"pm":c.k,r[c.k])}</td>`).join("")+"</tr>").join("")+(opts.next||[]).map(x=>`<tr class="up">`+cols.map(c=>`<td${c.t?' class="l"':""}>${c.k==="ord"?esc(x.date):c.k==="opp"?esc((x.hr==="Road"?"@":"")+x.code):""}</td>`).join("")+"</tr>").join("")+"</tbody>"+(foot?"<tfoot><tr>"+cols.map(c=>`<td${c.t?' class="l"':c.k==="tp"?' class="pt"':""}>${c.t?esc(foot[c.k]||""):fmt(c.k,foot[c.k]||0)}</td>`).join("")+"</tr></tfoot>":"")+"</table></div>"}
 function srt(id,k){const s=ST.sort[id];if(!s||s.k!==k)ST.sort[id]={k,d:-1};else if(s.d<0)s.d=1;else delete ST.sort[id];draw()}
 const sc=(k,l)=>({k,l});
 const statCols=()=>STATC.map(([k,l])=>({k:k==="toi"?"toiAvg":k,l}));
